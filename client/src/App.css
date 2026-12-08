@@ -1,0 +1,41 @@
+.app { max-width: 640px; margin: 0 auto; padding: 24px 16px; }
+
+.app-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24px;
+}
+.app-header h1 { margin: 0; font-size: 1.5rem; }
+.user-box { display: flex; gap: 12px; align-items: center; font-size: 0.9rem; }
+
+.card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 20px;
+}
+.card h2 { margin-top: 0; }
+
+.auth-form { display: flex; flex-direction: column; gap: 12px; max-width: 360px; margin: 0 auto; }
+
+.row { display: flex; gap: 8px; align-items: center; }
+.row input:not([type='checkbox']) { flex: 1; }
+
+.task-form { margin-bottom: 16px; }
+.task-list { list-style: none; margin: 0; padding: 0; }
+.task { padding: 10px 0; border-top: 1px solid var(--border); }
+.task .row span { flex: 1; }
+.done { text-decoration: line-through; color: var(--muted); }
+
+.error { color: var(--danger); font-size: 0.85rem; margin: 6px 0 0; }
+.muted { color: var(--muted); }
+
+.overlay {
+  position: fixed; inset: 0;
+  background: rgba(0, 0, 0, 0.4);
+  display: grid; place-items: center;
+}
+.modal { background: var(--card); padding: 24px; border-radius: 10px; min-width: 280px; }
+
+.loading { text-align: center; color: var(--muted); margin-top: 20vh; }
