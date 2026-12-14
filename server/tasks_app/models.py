@@ -10,9 +10,5 @@ class Task(models.Model):
         related_name='tasks', 
         on_delete=models.CASCADE
     )
-    title = models.CharField(
-        validators=[
-            RegexValidator(r'^([A-Z][a-z]+ ?)+$')
-        ]
-    )
+    title = models.CharField()
     completed = models.BooleanField(default=False)

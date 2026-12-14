@@ -20,10 +20,20 @@ class Register(APIView):
         new_client.is_valid(raise_exception=True)
         client_obj = new_client.save()
         login(request, client_obj)
-        return Response(
+        token = new_client.data.get("token")
+        del new_client.data["token"]
+        response = Response(
             new_client.data,
             status=s.HTTP_201_CREATED
         )
+        response.set_cookie(
+            key="token",
+            value=token,
+            httponly=True,
+            secure=True,
+            samesite='Lax',
+        )
+        return response
         
 
 class LogIn(APIView):
@@ -49,7 +59,21 @@ class LogIn(APIView):
         login(request, user)
         # Get a token (if it exists) or create a token(if it doesn't exist)
         Token.objects.get_or_create(user=user)
-        return Response(ClientSerializer(user).data, status=s.HTTP_200_OK)
+        client_data = ClientSerializer(user)
+        token = client_data.data.get("token")
+        del client_data.data["token"]
+        response = Response(
+            client_data.data,
+            status=s.HTTP_200_OK
+        )
+        response.set_cookie(
+            key="token",
+            value=token,
+            httponly=True,
+            secure=True,
+            samesite='Lax',
+        )
+        return response
     
 
 class LogOut(APIView):
@@ -58,13 +82,18 @@ class LogOut(APIView):
         user = request.user
         user.auth_token.delete()
         logout(request)
-        return Response(status=s.HTTP_204_NO_CONTENT)
+        response= Response(status=s.HTTP_204_NO_CONTENT)
+        response.delete_cookie("token")
+        return response
 
 
 class Me(APIView):
     
     def get(self, request):
-        return Response(ClientSerializer(request.user).data)
+        try:
+            return Response(ClientSerializer(request.user).data)
+        except Exception as e:
+            return Response(status=204)
     
     def patch(self, request):
         ser = ClientSerializer(

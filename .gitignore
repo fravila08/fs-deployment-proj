@@ -6,3 +6,4 @@ __pycache__
 server/staticfiles
 client/node_modules
 .playwright-mcp
+client/certs
