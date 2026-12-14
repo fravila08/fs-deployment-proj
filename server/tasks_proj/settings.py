@@ -98,6 +98,17 @@ DATABASES = {
     }
 }
 
+CACHES = {
+    "default": {
+        "BACKEND":"django.core.cache.backends.db.DatabaseCache",
+        "LOCATION":"django_cache", # python manage.py createcachetable
+        "TIMEOUT": 300, # 5 minutes overwritable default for time living
+        "OPTIONS":{
+            "MAX_ENTRIES": 1000,
+            "CULL_FREQUENCY": 4 # 0 REMOVE ALL | 4 WILL REMOVE A QUART | 3 IT WILL REMOVE A THIRD | 2 IT WILL REMOVE HALF
+        }
+    }
+}
 
 # Password validation
 # https://docs.djangoproject.com/en/6.1/ref/settings/#auth-password-validators
@@ -117,14 +128,28 @@ AUTH_PASSWORD_VALIDATORS = [
     },
 ]
 
+
+
 REST_FRAMEWORK = {
     "DEFAULT_AUTHENTICATION_CLASSES": [
-        "rest_framework.authentication.TokenAuthentication"
+        "rest_framework.authentication.TokenAuthentication", # ALLOWS FOR API ENDPOINTS TO STAY OPEN
+        "client_app.authentication.CookieTokenAuthentication" # ALLOWS BROWSER COMMUNICATION THROUGH COOKIES
     ],
     "DEFAULT_PERMISSION_CLASSES": [
         "rest_framework.permissions.IsAuthenticated"
-    ]
+    ],
+    # THROTTLERS HERE (RATE LIMITING)
+    "DEFAULT_THROTTLE_CLASSES" : [
+        "rest_framework.throttling.AnonRateThrottle",
+        "rest_framework.throttling.UserRateThrottle",
+    ],
+    "DEFAULT_THROTTLE_RATES": {
+        "anon" : "5/min",
+        "user" : "60/min"
+    }
 }
+
+NUM_PROXIES=1
 
 
 # Internationalization
